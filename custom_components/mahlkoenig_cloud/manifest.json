@@ -1,0 +1,13 @@
+{
+  "domain": "mahlkoenig_cloud",
+  "name": "Mahlkönig Cloud",
+  "categories": ["appliances_cleaning.cooking"],
+  "codeowners": ["@okaufmann"],
+  "config_flow": true,
+  "documentation": "https://github.com/okaufmann/ha-mahlkoenig-cloud",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/okaufmann/ha-mahlkoenig-cloud/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

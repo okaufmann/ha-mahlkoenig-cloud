@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "last_grind": {
+        "default": "mdi:coffee"
+      },
+      "last_dose": {
+        "default": "mdi:scale"
+      },
+      "last_grind_duration": {
+        "default": "mdi:timer-outline"
+      },
+      "grinds_today": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}

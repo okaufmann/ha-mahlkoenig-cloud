@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mahlkönig Sync account",
+        "description": "Log in with the account of the Mahlkönig Sync app. A home account without a store ID works.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The email you log in to the Sync app with.",
+          "password": "Stored in Home Assistant and only sent to sync.mahlkoenig.com."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to Mahlkönig again",
+        "description": "The Mahlkönig cloud rejected the password of {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email or password is wrong.",
+      "cannot_connect": "The Mahlkönig cloud cannot be reached. Try again later.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Logged in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update interval",
+        "data": {
+          "update_interval": "Update interval"
+        },
+        "data_description": {
+          "update_interval": "Minutes between automatic reads of the cloud. 0 reads only on request, for example from an automation with the action homeassistant.update_entity."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_grind": {
+        "name": "Last grind",
+        "state_attributes": {
+          "event_uuid": {
+            "name": "Event ID"
+          },
+          "device_id": {
+            "name": "Grinder ID"
+          },
+          "target_dose_g": {
+            "name": "Target dose"
+          },
+          "grind_size_um": {
+            "name": "Grind size"
+          },
+          "recipe_mode": {
+            "name": "Recipe mode"
+          },
+          "successful": {
+            "name": "Successful"
+          }
+        }
+      },
+      "last_dose": {
+        "name": "Last dose"
+      },
+      "last_grind_duration": {
+        "name": "Last grind duration"
+      },
+      "grinds_today": {
+        "name": "Grinds today"
+      }
+    }
+  }
+}

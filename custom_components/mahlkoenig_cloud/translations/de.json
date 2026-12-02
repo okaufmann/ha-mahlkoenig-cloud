@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mahlkönig-Sync-Konto",
+        "description": "Melde dich mit dem Konto der Mahlkönig-Sync-App an. Ein Heim-Konto ohne Store-ID genügt.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "username": "Die E-Mail, mit der du dich in der Sync-App anmeldest.",
+          "password": "Wird in Home Assistant gespeichert und nur an sync.mahlkoenig.com gesendet."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei Mahlkönig anmelden",
+        "description": "Die Mahlkönig-Cloud hat das Passwort von {username} abgelehnt. Gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-Mail oder Passwort ist falsch.",
+      "cannot_connect": "Die Mahlkönig-Cloud ist nicht erreichbar. Versuche es später nochmals.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist schon eingerichtet.",
+      "reauth_successful": "Wieder angemeldet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrage-Intervall",
+        "data": {
+          "update_interval": "Abfrage-Intervall"
+        },
+        "data_description": {
+          "update_interval": "Minuten zwischen automatischen Abfragen der Cloud. Bei 0 wird nur auf Anforderung abgefragt, z. B. aus einer Automation mit der Aktion homeassistant.update_entity."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_grind": {
+        "name": "Letzter Bezug",
+        "state_attributes": {
+          "event_uuid": {
+            "name": "Ereignis-ID"
+          },
+          "device_id": {
+            "name": "Mühlen-ID"
+          },
+          "target_dose_g": {
+            "name": "Soll-Dosis"
+          },
+          "grind_size_um": {
+            "name": "Mahlgrad"
+          },
+          "recipe_mode": {
+            "name": "Rezept-Modus"
+          },
+          "successful": {
+            "name": "Erfolgreich"
+          }
+        }
+      },
+      "last_dose": {
+        "name": "Letzte Dosis"
+      },
+      "last_grind_duration": {
+        "name": "Letzte Mahldauer"
+      },
+      "grinds_today": {
+        "name": "Bezüge heute"
+      }
+    }
+  }
+}
