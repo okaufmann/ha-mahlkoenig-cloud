@@ -141,6 +141,17 @@ class MahlkoenigClient:
 
     async def async_get_grinds(self, start: datetime, end: datetime) -> list[Grind]:
         """Return the grinds whose device date lies in [start, end]."""
+        events = await self.async_get_raw_events(start, end)
+        grinds = [grind for event in events if (grind := Grind.from_event(event, self._grinder_tz)) is not None]
+        LOGGER.debug("grind-event/find returned %d events, %d usable", len(events), len(grinds))
+        return grinds
+
+    def parse_event(self, event: Any) -> Grind | None:
+        """Parse one raw event with this client's grinder timezone."""
+        return Grind.from_event(event, self._grinder_tz)
+
+    async def async_get_raw_events(self, start: datetime, end: datetime) -> list[Any]:
+        """Return the raw grind events whose device date lies in [start, end]."""
         if self._token is None or time.monotonic() - self._token_time > TOKEN_MAX_AGE:
             await self.async_login()
         body = {
@@ -165,8 +176,7 @@ class MahlkoenigClient:
             raise MahlkoenigConnectionError(f"grind-event/find failed (HTTP {status})")
         if not isinstance(data, list):
             raise MahlkoenigError("grind-event/find did not return a list")
-        grinds = (Grind.from_event(event, self._grinder_tz) for event in data)
-        return [grind for grind in grinds if grind is not None]
+        return data
 
     async def _find(self, body: dict[str, Any]) -> tuple[int, Any]:
         try:

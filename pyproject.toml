@@ -1,6 +1,6 @@
 [project]
 name = "ha-mahlkoenig-cloud"
-version = "0.1.0"
+version = "0.1.1"
 description = "Home Assistant integration for the grinds of a Mahlkönig grinder, read from the Mahlkönig Sync cloud"
 requires-python = ">=3.13"
 

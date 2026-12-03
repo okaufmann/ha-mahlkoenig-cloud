@@ -28,6 +28,8 @@ A device **Mahlkönig** with these sensors:
 | Last grind duration | `sensor.mahlkonig_last_grind_duration` | Seconds |
 | Grinds today | `sensor.mahlkonig_grinds_today` | Grinds since midnight (from the last read) |
 
+Entity IDs get the area as prefix if you assign the device to one, for example `sensor.kitchen_mahlkonig_last_grind`.
+
 The last grind is kept across restarts and days without coffee.
 
 ### Event `mahlkoenig_cloud_grind`
@@ -90,6 +92,18 @@ actions:
 
 - **Wrong password:** Home Assistant asks for the password again (repair notice). A rejected login is never retried on its own.
 - **Cloud not reachable or failing:** one retry after 2 seconds; then the sensors are unavailable until the next successful read. No grind is lost: the next read announces everything newer than the last grind seen.
+
+## Troubleshooting
+
+No grinds showing up? **Settings → Devices & services → Mahlkönig Cloud → ⋮ → Download diagnostics.** It reads the cloud once more for the last 7 days and shows how many events came back, how many were usable, and a few raw events. Email, password and token are removed.
+
+Debug logging shows the count of every read:
+
+```yaml
+logger:
+  logs:
+    custom_components.mahlkoenig_cloud: debug
+```
 
 ## Development
 
